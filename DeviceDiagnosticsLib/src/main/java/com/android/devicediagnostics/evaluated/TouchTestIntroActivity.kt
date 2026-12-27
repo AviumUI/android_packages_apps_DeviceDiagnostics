@@ -19,12 +19,12 @@ package com.android.devicediagnostics.evaluated
 import android.os.Bundle
 import androidx.fragment.app.commit
 import androidx.preference.Preference
-import androidx.preference.PreferenceFragmentCompat
+import com.android.settingslib.widget.SettingsBasePreferenceFragment
 import com.android.devicediagnostics.ApplicationInterface
 import com.android.devicediagnostics.R
 import com.android.settingslib.collapsingtoolbar.CollapsingToolbarBaseActivity
 
-class TouchTestIntroFragment() : PreferenceFragmentCompat() {
+class TouchTestIntroFragment() : SettingsBasePreferenceFragment() {
     fun constructor() {}
 
     override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {

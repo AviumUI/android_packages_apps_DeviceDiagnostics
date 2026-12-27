@@ -18,10 +18,10 @@ package com.android.devicediagnostics
 
 import android.os.Bundle
 import androidx.fragment.app.commit
-import androidx.preference.PreferenceFragmentCompat
+import com.android.settingslib.widget.SettingsBasePreferenceFragment
 import com.android.settingslib.collapsingtoolbar.CollapsingToolbarBaseActivity
 
-class MainFragment : PreferenceFragmentCompat() {
+class MainFragment : SettingsBasePreferenceFragment() {
     override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
         setPreferencesFromResource(R.xml.preferences_main, rootKey)
     }

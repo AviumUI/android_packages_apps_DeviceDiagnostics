@@ -23,6 +23,8 @@ import android.provider.Settings
 import androidx.activity.ComponentActivity
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
+import com.android.settingslib.widget.SettingsThemeHelper
+import com.android.settingslib.widget.theme.R as SettingsThemeR
 
 class PermissionsHelper(
     private val activity: ComponentActivity,
@@ -60,7 +62,15 @@ class PermissionsHelper(
     }
 
     private fun requestPermissionsAgain() {
-        val builder = AlertDialog.Builder(activity)
+        val builder =
+            if (SettingsThemeHelper.isExpressiveTheme(activity)) {
+                AlertDialog.Builder(
+                    activity,
+                    SettingsThemeR.style.Theme_AlertDialog_SettingsLib_Expressive,
+                )
+            } else {
+                AlertDialog.Builder(activity)
+            }
         builder.setMessage(R.string.grant_eval_permissions_dialog)
         builder.setOnCancelListener { active = false }
         builder.setNegativeButton(

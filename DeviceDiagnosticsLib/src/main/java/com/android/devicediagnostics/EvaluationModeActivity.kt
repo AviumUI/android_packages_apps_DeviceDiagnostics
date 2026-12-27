@@ -21,11 +21,11 @@ import android.os.Bundle
 import android.provider.Settings
 import androidx.fragment.app.commit
 import androidx.preference.Preference
-import androidx.preference.PreferenceFragmentCompat
+import com.android.settingslib.widget.SettingsBasePreferenceFragment
 import com.android.devicediagnostics.evaluated.QrCodeScanActivity
 import com.android.settingslib.collapsingtoolbar.CollapsingToolbarBaseActivity
 
-class EvaluationModeFragment : PreferenceFragmentCompat() {
+class EvaluationModeFragment : SettingsBasePreferenceFragment() {
     override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
         setPreferencesFromResource(R.xml.evaluation_mode_landing, rootKey)
     }

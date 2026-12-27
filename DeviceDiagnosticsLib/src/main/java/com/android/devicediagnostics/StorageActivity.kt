@@ -23,14 +23,14 @@ import android.text.format.Formatter
 import android.util.AttributeSet
 import androidx.fragment.app.commit
 import androidx.preference.Preference
-import androidx.preference.PreferenceFragmentCompat
+import com.android.settingslib.widget.SettingsBasePreferenceFragment
 import com.android.devicediagnostics.Protos.StorageInfo
 import com.android.devicediagnostics.evaluated.getStorageInfo
 import com.android.settingslib.collapsingtoolbar.CollapsingToolbarBaseActivity
 import com.android.settingslib.widget.UsageProgressBarPreference
 import java.text.NumberFormat
 
-class StorageInfoFragment(private var diagnostics: StorageInfo) : PreferenceFragmentCompat() {
+class StorageInfoFragment(private var diagnostics: StorageInfo) : SettingsBasePreferenceFragment() {
     override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
         setPreferencesFromResource(R.xml.storage_preferences, rootKey)
 

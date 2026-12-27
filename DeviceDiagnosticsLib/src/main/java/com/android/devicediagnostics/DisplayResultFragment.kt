@@ -18,7 +18,7 @@ package com.android.devicediagnostics
 import android.content.Intent
 import android.os.Bundle
 import androidx.preference.Preference
-import androidx.preference.PreferenceFragmentCompat
+import com.android.settingslib.widget.SettingsBasePreferenceFragment
 import com.android.devicediagnostics.Protos.DeviceReport
 import com.android.devicediagnostics.trusted.QrCodeDisplayActivity
 import com.google.android.attestation.ParsedAttestationRecord
@@ -28,7 +28,7 @@ private const val TAG = "DisplayResultFragment"
 class DisplayResultFragment(
     private val report: DeviceReport,
     private val attestation: AttestationController
-) : PreferenceFragmentCompat(), AttestationController.Callbacks {
+) : SettingsBasePreferenceFragment(), AttestationController.Callbacks {
     override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
         setPreferencesFromResource(R.xml.preferences_trusted_display_result, rootKey)
 

@@ -26,7 +26,7 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.fragment.app.commit
 import androidx.preference.Preference
-import androidx.preference.PreferenceFragmentCompat
+import com.android.settingslib.widget.SettingsBasePreferenceFragment
 import com.android.devicediagnostics.ApplicationInterface
 import com.android.devicediagnostics.AttestationController
 import com.android.devicediagnostics.DisplayResultFragment
@@ -38,7 +38,7 @@ import com.android.settingslib.collapsingtoolbar.CollapsingToolbarBaseActivity
 
 private const val TAG = "EvaluationFinalize"
 
-class EvaluationFinalizeFragment(private val ok: Boolean) : PreferenceFragmentCompat() {
+class EvaluationFinalizeFragment(private val ok: Boolean) : SettingsBasePreferenceFragment() {
     override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
         setPreferencesFromResource(R.xml.preferences_evaluated_done, rootKey)
         findPreference<Preference>("Done")!!.also {

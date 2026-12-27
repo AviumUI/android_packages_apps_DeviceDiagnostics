@@ -24,7 +24,7 @@ import android.view.View
 import android.widget.ImageView
 import androidx.fragment.app.commit
 import androidx.preference.Preference
-import androidx.preference.PreferenceFragmentCompat
+import com.android.settingslib.widget.SettingsBasePreferenceFragment
 import com.android.devicediagnostics.ApplicationInterface
 import com.android.devicediagnostics.PermissionsHelper
 import com.android.devicediagnostics.Protos.DeviceReport
@@ -53,7 +53,7 @@ private fun displayQrCode(connectionData: BluetoothConnectionData): Bitmap {
     return bmp
 }
 
-class QrCodeDisplayFragment() : PreferenceFragmentCompat(), BluetoothServer.StartListener {
+class QrCodeDisplayFragment() : SettingsBasePreferenceFragment(), BluetoothServer.StartListener {
     private var connectionData: BluetoothConnectionData? = null
     private var state: TrustedState? = null
     private var viewCreated: Boolean = false

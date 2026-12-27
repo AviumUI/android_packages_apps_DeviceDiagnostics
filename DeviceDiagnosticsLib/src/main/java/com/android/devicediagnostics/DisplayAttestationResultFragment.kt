@@ -17,7 +17,7 @@ package com.android.devicediagnostics
 
 import android.os.Bundle
 import androidx.preference.Preference
-import androidx.preference.PreferenceFragmentCompat
+import com.android.settingslib.widget.SettingsBasePreferenceFragment
 import com.google.android.attestation.AuthorizationList
 import com.google.android.attestation.ParsedAttestationRecord
 import java.util.Optional
@@ -25,7 +25,7 @@ import java.util.Optional
 class DisplayAttestationResultFragment(
     private val record: ParsedAttestationRecord,
     private val result: AttestationResult,
-) : PreferenceFragmentCompat() {
+) : SettingsBasePreferenceFragment() {
     override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
         setPreferencesFromResource(R.xml.attestation_details, rootKey)
 

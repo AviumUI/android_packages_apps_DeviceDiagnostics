@@ -21,7 +21,7 @@ import android.os.Bundle
 import android.util.Log
 import androidx.fragment.app.commit
 import androidx.preference.Preference
-import androidx.preference.PreferenceFragmentCompat
+import com.android.settingslib.widget.SettingsBasePreferenceFragment
 import com.android.devicediagnostics.ApplicationInterface
 import com.android.devicediagnostics.PermissionsHelper
 import com.android.devicediagnostics.Protos.BluetoothPacket
@@ -31,7 +31,7 @@ import com.android.settingslib.collapsingtoolbar.CollapsingToolbarBaseActivity
 
 private const val TAG = "WaitForResultsActivity"
 
-class WaitForResultFragment() : PreferenceFragmentCompat() {
+class WaitForResultFragment() : SettingsBasePreferenceFragment() {
     override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
         setPreferencesFromResource(R.xml.preferences_trusted_scan, rootKey)
     }

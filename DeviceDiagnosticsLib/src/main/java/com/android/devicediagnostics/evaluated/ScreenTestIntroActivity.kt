@@ -19,12 +19,12 @@ package com.android.devicediagnostics.evaluated
 import android.os.Bundle
 import androidx.fragment.app.commit
 import androidx.preference.Preference
-import androidx.preference.PreferenceFragmentCompat
+import com.android.settingslib.widget.SettingsBasePreferenceFragment
 import com.android.devicediagnostics.ApplicationInterface
 import com.android.devicediagnostics.R
 import com.android.settingslib.collapsingtoolbar.CollapsingToolbarBaseActivity
 
-class ScreenTestIntroFragment() : PreferenceFragmentCompat() {
+class ScreenTestIntroFragment() : SettingsBasePreferenceFragment() {
     override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
         setPreferencesFromResource(R.xml.preferences_evaluated_screen_test, rootKey)
         findPreference<Preference>("title")!!.also {

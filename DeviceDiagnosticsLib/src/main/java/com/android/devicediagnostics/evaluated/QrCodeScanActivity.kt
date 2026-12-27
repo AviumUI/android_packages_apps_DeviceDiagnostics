@@ -30,7 +30,7 @@ import android.view.View
 import android.view.ViewOutlineProvider
 import androidx.fragment.app.commit
 import androidx.preference.Preference
-import androidx.preference.PreferenceFragmentCompat
+import com.android.settingslib.widget.SettingsBasePreferenceFragment
 import com.android.devicediagnostics.ApplicationInterface
 import com.android.devicediagnostics.PermissionsHelper
 import com.android.devicediagnostics.Protos.TrustedDeviceInfo
@@ -42,7 +42,7 @@ import com.android.settingslib.qrcode.QrCamera
 import com.android.settingslib.widget.LayoutPreference
 
 class QrCodeScanFragment(private val callbacks: Callbacks) :
-    TextureView.SurfaceTextureListener, QrCamera.ScannerCallback, PreferenceFragmentCompat() {
+    TextureView.SurfaceTextureListener, QrCamera.ScannerCallback, SettingsBasePreferenceFragment() {
     private var textureView: TextureView? = null
     private var mCamera: QrCamera? = null
 

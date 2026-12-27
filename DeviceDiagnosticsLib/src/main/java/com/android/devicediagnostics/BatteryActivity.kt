@@ -25,7 +25,7 @@ import android.os.Bundle
 import android.util.AttributeSet
 import androidx.fragment.app.commit
 import androidx.preference.Preference
-import androidx.preference.PreferenceFragmentCompat
+import com.android.settingslib.widget.SettingsBasePreferenceFragment
 import com.android.devicediagnostics.Protos.BatteryInfo
 import com.android.devicediagnostics.evaluated.getBatteryInfo
 import com.android.settingslib.collapsingtoolbar.CollapsingToolbarBaseActivity
@@ -44,7 +44,7 @@ fun legacyHealthToStringId(value: Int): Int {
 }
 
 class BatteryInfoFragment(private val diagnostics: BatteryInfo, private val launchLevel: Int) :
-    PreferenceFragmentCompat() {
+    SettingsBasePreferenceFragment() {
     override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
         setPreferencesFromResource(R.xml.battery_preferences, rootKey)
 

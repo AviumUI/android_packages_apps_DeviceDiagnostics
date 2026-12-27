@@ -18,9 +18,20 @@ package com.android.devicediagnostics.evaluated
 import android.app.Activity
 import android.app.AlertDialog
 import com.android.devicediagnostics.R
+import com.android.settingslib.widget.SettingsThemeHelper
+import com.android.settingslib.widget.theme.R as SettingsThemeR
 
 fun showAccessibilityDialog(activity: Activity, titleResId: Int, messageResId: Int) {
-    AlertDialog.Builder(activity)
+    val builder =
+        if (SettingsThemeHelper.isExpressiveTheme(activity)) {
+            AlertDialog.Builder(
+                activity,
+                SettingsThemeR.style.Theme_DeviceDefault_AlertDialog_SettingsLib_Expressive,
+            )
+        } else {
+            AlertDialog.Builder(activity)
+        }
+    builder
         .setTitle(titleResId)
         .setMessage(messageResId)
         .setPositiveButton(R.string.proceed) { _, _ -> }

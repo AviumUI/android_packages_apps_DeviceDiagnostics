@@ -22,6 +22,7 @@ android_library {
     srcs: ["java/**/*.kt"],
     static_libs: [
         "SettingsLib",
+        "SettingsLibSettingsTheme",
         "android-key-attestation",
         "device_diagnostics_protos-lite",
         "gson",
